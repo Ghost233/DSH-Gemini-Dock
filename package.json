@@ -1,6 +1,6 @@
 {
   "name": "dsh-gemini-dock",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -17,6 +17,7 @@
   "main": "index.mjs",
   "exports": {
     ".": "./index.mjs",
+    "./client": "./client.js",
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
@@ -33,6 +34,7 @@
   },
   "files": [
     "index.mjs",
+    "client.js",
     "lib/",
     "cordis.patch.yml",
     "icon.svg",
@@ -49,13 +51,20 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
     }
   },
   "scripts": {
     "stage": "node scripts/stage-upstream.mjs",
     "stage:check": "node scripts/stage-upstream.mjs --check",
     "prepack": "node scripts/stage-upstream.mjs",
-    "check": "node --check index.mjs lib/core.mjs scripts/stage-upstream.mjs test/core.test.mjs test/packaging.test.mjs",
+    "check": "node --check index.mjs client.js lib/core.mjs lib/web.mjs scripts/stage-upstream.mjs test/core.test.mjs test/packaging.test.mjs test/web.test.mjs",
     "test": "node --test \"test/*.test.mjs\""
   }
 }

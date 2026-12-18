@@ -14,6 +14,7 @@ import {
   createMcpToolInterceptor,
   resolveConfig,
 } from './lib/core.mjs'
+import { registerWebRoutes } from './lib/web.mjs'
 
 export const name = 'gemini-dock'
 export const inject = ['mcpManager', 'tools']
@@ -57,9 +58,13 @@ export function apply(ctx, rawConfig = {}) {
   const disposeMcp = ctx.mcpManager.register(config.serverName, buildMcpRegistration(config))
   ctx.effect(() => disposeMcp, 'gemini-dock.mcp')
 
-  for (const tool of createManagementTools({ config, ensureHelper })) {
+  const managementTools = createManagementTools({ config, ensureHelper })
+  const toolsByName = new Map(managementTools.map((tool) => [tool.name, tool]))
+  for (const tool of managementTools) {
     ctx.effect(() => ctx.tools.register(tool), `gemini-dock.tool:${tool.name}`)
   }
+
+  registerWebRoutes({ ctx, config, toolsByName })
 
   ctx.on(
     'tools/execute',

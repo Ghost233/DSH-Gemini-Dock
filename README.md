@@ -31,24 +31,17 @@
 
 ## 安装
 
-本包不发布到 npm（`private: true`），通过 GitHub Release `.tgz` 分发。
+本包不发布到 npm（`private: true`），通过 GitHub Release `.tgz` 分发。请使用**带版本号**的规范 URL，避免使用 `/releases/latest/download/...`（以兼容 Ghost DSH Station 的更新校验约定）：
 
-1. 在目标 DSH profile 的 `package.json` 中添加依赖：
+- **Desktop profile（Ghost DSH Station / DSH 桌面端）**：`desktop` profile 由桌面应用托管，不支持直接跑 `dsh plugin --profile desktop`。请在 DSH 界面打开「插件 → 添加插件」，填入：
 
-```json
-{
-  "dependencies": {
-    "dsh-gemini-dock": "https://github.com/Ghost233/DSH-Gemini-Dock/releases/download/v0.1.0/dsh-gemini-dock-0.1.0.tgz"
-  },
-  "dsh": {
-    "profile": {
-      "bundles": ["dsh-gemini-dock"]
-    }
-  }
-}
+```text
+https://github.com/Ghost233/DSH-Gemini-Dock/releases/download/v0.1.1/dsh-gemini-dock-0.1.1.tgz
 ```
 
-2. 在该 profile 目录执行 `pnpm install`（或通过 `dsh plugin --profile <name> add <tgz-url>` 安装），然后重启 DSH。
+- **其他独立 profile**：在目标 profile 的 `package.json` 中添加上述依赖并将 `dsh-gemini-dock` 加入 `dsh.profile.bundles`，执行 `pnpm install` 后重启 DSH。
+
+在 Station 中绑定自动更新时，填写仓库 `Ghost233/DSH-Gemini-Dock` 并将 `tagPrefix` 设为 `"v"`。
 
 插件启用后只写入以下目录，不修改 `~/.local/bin`、`~/.local/share`、`~/.agents/skills`、`~/.zshrc` 或 `~/Library/LaunchAgents`：
 
@@ -78,6 +71,16 @@
 | `gemini_dock_resolve_mount` | `gemini-app-run resolve-mount --dir <dir> --json` | 解析目录对应的挂载点；`dir` 缺省时回落到当前会话 cwd。 |
 | `gemini_dock_pool_status` | `gemini-app-run pool-status` | 查看会话复用池文本状态。 |
 | `gemini_dock_prepare_pool` | `gemini-app-run prepare-pool --dir <dir> --count <N>` | 预建空闲槽位，默认 `count=2`；`dir` 缺省时回落到当前会话 cwd。建槽时会短暂弹出 `Gemini.app` 文件夹菜单。 |
+
+### 插件详情页检查与同步面板
+
+打开 DSH「插件 → Gemini Dock」详情页即可查看「环境检查与挂载同步」面板（通过 `plugins.bundle.config` 槽位挂载，由受鉴权的 `/api/gemini-dock/*` Host 接口驱动）：
+
+- **权限与运行状态**：显示辅助功能权限、`Gemini.app` 状态与账号、屏幕状态、MCP 连接状态、`helper` 摘要与 `stateDir`。缺少权限时提供 `/Applications/Ghost DSH Station.app` 与 `helperBin` 的一键复制，以及「打开辅助功能设置」按钮。
+- **挂载的文件夹与再次同步**：实时读取 `Gemini.app` 已关联目录，并与 DSH 已登记工作区对照标出 `已直接关联`、`命中父目录` 或 `未关联`（未关联项提供复制路径）。点「再次同步」可将 `Gemini.app` 当前已关联目录写入插件配置的 `parentRoots`。
+- **快捷操作**：提供「重新检查」「打开 Gemini.app」以及针对已关联目录的「预建槽位 (+1)」按钮（会短暂弹出一次 `Gemini.app` 文件夹菜单），并展示当前会话复用池状态。
+
+上游 `ax_helper.swift` 已禁用 `connect-folder` 自动弹出系统文件选择器（防止强切前台），且 macOS 安全作用域书签需用户手动授权。新增未关联目录时，请先在 `Gemini.app`“设置 → 任务 → 关联的文件夹”中添加一次，再回到面板点「再次同步」。
 
 ### 内置 Skill
 
@@ -112,7 +115,7 @@ npm run stage:check    # 仅校验已暂存文件（离线）
 npm run check          # 语法检查
 npm test               # 运行 node:test 单元测试
 npm pack --dry-run     # 检查打包产物清单
-npm pack               # 生成 dsh-gemini-dock-0.1.0.tgz
+npm pack               # 生成 dsh-gemini-dock-0.1.1.tgz
 ```
 
 ## 维护提醒
