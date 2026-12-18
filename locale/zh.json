@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gemini Dock",
+    "description": "在 macOS 上封装 GeminiDock，向本机 Gemini.app 任务模式派发后台任务、追问并回收结果。"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/hejingzhouai/geminidock.git",
+  "license": "MIT",
+  "tag": "v1.4.2",
+  "commit": "c3a6ab5a7e9101b782bdc3a2a8b84c1f86b5972f",
+  "files": [
+    {
+      "source": "mcp_server.py",
+      "dest": "vendor/geminidock/mcp_server.py",
+      "mode": "0755",
+      "sha256": "7c8e1a1ee2323a0b5d4310dc916ebc56e5b73208d62714349feb3385f9877bf6"
+    },
+    {
+      "source": "gemini-app-run",
+      "dest": "vendor/geminidock/gemini-app-run",
+      "mode": "0755",
+      "sha256": "61be8c287b201ddcb928009605e07e71a739737ec68dd680993856ad92ec13c4"
+    },
+    {
+      "source": "run_status.py",
+      "dest": "vendor/geminidock/run_status.py",
+      "mode": "0644",
+      "sha256": "241f48d7241166f86e5f965b8774bfec5009d32ec6c28efce601d91a48b89ae2"
+    },
+    {
+      "source": "ax_helper.swift",
+      "dest": "vendor/geminidock/ax_helper.swift",
+      "mode": "0644",
+      "sha256": "7dba33832ce04659b511d7e190af35c6465ad7b61717d09fef56e96e8931f06e"
+    },
+    {
+      "source": "LICENSE",
+      "dest": "LICENSE.upstream",
+      "mode": "0644",
+      "sha256": "09df9a65ddd87c0ec57fd3997b7f07bc8615e1e9beefa07f8c61286fa3a2be44"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "dsh-gemini-dock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "DSH host plugin wrapping GeminiDock to dispatch tasks to Gemini.app on macOS",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ghost233/DSH-Gemini-Dock.git"
+  },
+  "homepage": "https://github.com/Ghost233/DSH-Gemini-Dock#readme",
+  "bugs": {
+    "url": "https://github.com/Ghost233/DSH-Gemini-Dock/issues"
+  },
+  "icon": "./icon.svg",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-home-paths": ">=0.3.0-rc.4 <1.0.0-0",
+    "@deepseek-ai/dsh-mcp-manager": ">=0.3.0-rc.4 <1.0.0-0",
+    "@deepseek-ai/dsh-skill-filesystem": ">=0.3.0-rc.4 <1.0.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.4 <1.0.0-0",
+    "@deepseek-ai/schemastery": "^3.20.0"
+  },
+  "files": [
+    "index.mjs",
+    "lib/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "skills/gemini-app/SKILL.md",
+    "vendor/geminidock/mcp_server.py",
+    "vendor/geminidock/gemini-app-run",
+    "vendor/geminidock/run_status.py",
+    "vendor/geminidock/ax_helper.swift",
+    "LICENSE",
+    "LICENSE.upstream",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "stage": "node scripts/stage-upstream.mjs",
+    "stage:check": "node scripts/stage-upstream.mjs --check",
+    "prepack": "node scripts/stage-upstream.mjs",
+    "check": "node --check index.mjs lib/core.mjs scripts/stage-upstream.mjs test/core.test.mjs test/packaging.test.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

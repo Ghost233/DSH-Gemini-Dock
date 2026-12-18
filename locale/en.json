@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gemini Dock",
+    "description": "Wrap GeminiDock on macOS to dispatch tasks to Gemini.app Task mode, send follow-ups, and collect results."
+  }
+}

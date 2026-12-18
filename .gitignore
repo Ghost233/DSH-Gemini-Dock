@@ -1,0 +1,7 @@
+.DS_Store
+/upstream/geminidock/
+/vendor/
+/node_modules/
+/*.tgz
+/.ghswitch
+/.codex/config.toml
