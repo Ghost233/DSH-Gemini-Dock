@@ -51,3 +51,4 @@ description: 通过 DSH 的 gemini-dock MCP 与管理工具，把独立的代码
 - `13`：目录未关联到 `Gemini.app` 或暂无可用槽位。先用 `gemini_dock_resolve_mount` 检查挂载；已挂载但缺槽位时调用 `gemini_dock_prepare_pool`，未挂载时请用户在 `Gemini.app` 设置中添加父目录。
 - `15`：缺少 `swiftc`（未安装 Xcode Command Line Tools）或平台不是 macOS `arm64`。提示用户按报错信息处理（如运行 `xcode-select --install`）。
 - `16` / `17` / `124`：对话未写完 `DONE`、等待人工确认超时或总超时。先通过 `status(task_id=...)` 或 `result_path` 查看已有进展，再用 `followup` 带着 `conv_id` 续跑。
+- `18`：原会话在 `Gemini.app` 中仍未收尾（`in_progress`）或不可用。若是刚收到 `DONE` 就立刻追问，等待几秒后重试 `followup`；若持续失败，改用 `dispatch` 新派任务。
